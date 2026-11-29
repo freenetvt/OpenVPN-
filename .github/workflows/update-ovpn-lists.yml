@@ -1,0 +1,129 @@
+name: Update OVPN Lists
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "ovpn/Configs1/*.ovpn"
+      - "ovpn/configs2/*.ovpn"
+      - "ovpn/configs3/*.ovpn"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-ovpn-lists:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update list.txt inside each OVPN folder
+        shell: python3
+        run: |
+          from pathlib import Path
+          import re
+
+          FOLDERS = [
+              Path("ovpn/Configs1"),
+              Path("ovpn/configs2"),
+              Path("ovpn/configs3"),
+          ]
+
+          COUNTRY_MAP = {
+              "DE": ("🇩🇪", "آلمان"),
+              "NL": ("🇳🇱", "هلند"),
+              "FI": ("🇫🇮", "فنلاند"),
+              "US": ("🇺🇸", "آمریکا"),
+              "FR": ("🇫🇷", "فرانسه"),
+              "GB": ("🇬🇧", "بریتانیا"),
+              "UK": ("🇬🇧", "بریتانیا"),
+              "CA": ("🇨🇦", "کانادا"),
+              "SE": ("🇸🇪", "سوئد"),
+              "AT": ("🇦🇹", "اتریش"),
+              "JP": ("🇯🇵", "ژاپن"),
+              "TR": ("🇹🇷", "ترکیه"),
+              "AE": ("🇦🇪", "امارات"),
+              "SG": ("🇸🇬", "سنگاپور"),
+          }
+
+          def detect_country_flag(filename: str):
+              upper = filename.upper()
+              for code, (flag, name) in COUNTRY_MAP.items():
+                  if re.search(rf"(^|[-_]){code}([-_.]|$)", upper):
+                      return name, flag
+              base = Path(filename).stem
+              return base, "🌐"
+
+          def detect_proto(filepath: Path, filename: str) -> str:
+              if re.search(r"(^|[-_])tcp([-.]|$)", filename, re.I):
+                  return "TCP"
+              try:
+                  text = filepath.read_text(encoding="utf-8", errors="ignore")
+                  if re.search(r"^\s*proto\s+tcp", text, re.M | re.I):
+                      return "TCP"
+              except Exception:
+                  pass
+              return "UDP"
+
+          changed = False
+
+          for folder in FOLDERS:
+              if not folder.exists():
+                  continue
+
+              list_path = folder / "list.txt"
+              existing_by_file = {}
+
+              if list_path.exists():
+                  for raw_line in list_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+                      line = raw_line.strip()
+                      if not line or line.startswith("#"):
+                          continue
+                      parts = [p.strip() for p in line.split("|")]
+                      if len(parts) >= 4 and parts[3].lower().endswith(".ovpn"):
+                          existing_by_file[parts[3]] = parts
+
+              ovpn_files = sorted(
+                  [p for p in folder.iterdir() if p.is_file() and p.suffix.lower() == ".ovpn"],
+                  key=lambda p: p.name.lower()
+              )
+
+              new_lines = []
+              for fpath in ovpn_files:
+                  fname = fpath.name
+                  if fname in existing_by_file:
+                      parts = existing_by_file[fname]
+                      country = parts[0] if len(parts) > 0 and parts[0] else detect_country_flag(fname)[0]
+                      flag = parts[1] if len(parts) > 1 and parts[1] else detect_country_flag(fname)[1]
+                      proto = parts[2].upper() if len(parts) > 2 and parts[2].upper() in ("UDP", "TCP") else detect_proto(fpath, fname)
+                      extra = parts[4:] if len(parts) > 4 else []
+                      row = [country, flag, proto, fname] + [x for x in extra if x]
+                      new_lines.append(" | ".join(row))
+                  else:
+                      country, flag = detect_country_flag(fname)
+                      proto = detect_proto(fpath, fname)
+                      new_lines.append(f"{country} | {flag} | {proto} | {fname}")
+
+              new_content = "\n".join(new_lines) + ("\n" if new_lines else "")
+              old_content = list_path.read_text(encoding="utf-8", errors="ignore") if list_path.exists() else ""
+
+              if new_content != old_content:
+                  list_path.write_text(new_content, encoding="utf-8")
+                  changed = True
+
+          if not changed:
+              print("No changes in list.txt files.")
+
+      - name: Commit updated list.txt files
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add ovpn/
+            git commit -m "chore: auto-update list.txt for OVPN folders"
+            git push
+          fi
