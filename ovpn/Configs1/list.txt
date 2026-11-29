@@ -1,0 +1,13 @@
+𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏UDP | 🌐 | UDP | @𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏[UDP]🇪🇦.ovpn
+𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏UDP | 🌐 | UDP | @𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏[UDP]🇮🇩.ovpn
+𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏UDP | 🌐 | UDP | @𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏[UDP]🇰🇷.ovpn
+𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏UDP | 🌐 | UDP | @𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏[UDP]🇲🇩.ovpn
+𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏UDP | 🌐 | UDP | @𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏[UDP]🇲🇲.ovpn
+𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏UDP | 🌐 | UDP | @𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏[UDP]🇵🇪.ovpn
+𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏UDP | 🌐 | UDP | @𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏[UDP]🇺🇸.ovpn
+TCP𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏 | 🌐 | TCP | TCP(@𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏)🇧🇦.ovpn
+TCP𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏 | 🌐 | TCP | TCP(@𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏)🇮🇪.ovpn
+TCP𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏 | 🌐 | TCP | TCP(@𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏)🇮🇹.ovpn
+TCP𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏 | 🌐 | TCP | TCP(@𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏)🇳🇴.ovpn
+TCP𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏 | 🌐 | TCP | TCP(@𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏)🇷🇸.ovpn
+TCP𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏 | 🌐 | TCP | TCP(@𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏)🇻🇳.ovpn
