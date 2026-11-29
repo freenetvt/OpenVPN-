@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FREENETVT | OpenVPN Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-light: #e2e8f0;
+    --surface: rgba(255, 255, 255, 0.68);
+    --surface-strong: rgba(255, 255, 255, 0.86);
+    --border: rgba(15, 23, 42, 0.18);
+    --primary: #0284c7;
+    --secondary: #ea580c;
+    --bolt-green: #16a34a;
+    --bolt-bright: #4ade80;
+    --text: #0f172a;
+    --muted: #1e293b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Vazirmatn', system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-light);
+    background-image: url("./1000096810.jpg");
+    background-position: center 18%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: var(--text);
+    padding: 18px 14px 86px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Header Card */
+  .top-card {
+    background: var(--surface);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-logo {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fb923c, #ea580c);
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 10px 24px rgba(234, 88, 12, 0.3);
+    overflow: hidden;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .brand h1 {
+    font-size: 18px;
+    font-weight: 900;
+    direction: ltr;
+    text-align: left;
+    letter-spacing: 0.3px;
+    color: var(--text);
+  }
+
+  /* Lightning Green Rotating Border Badge */
+  @property --bolt-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  @keyframes boltSpin {
+    0% { --bolt-angle: 0deg; }
+    100% { --bolt-angle: 360deg; }
+  }
+
+  @keyframes boltFlicker {
+    0%, 100% {
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.45), 0 0 20px rgba(34, 197, 94, 0.2);
+    }
+    45% {
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.75), 0 0 28px rgba(22, 163, 74, 0.38);
+    }
+    70% {
+      box-shadow: 0 0 8px rgba(22, 163, 74, 0.32);
+    }
+  }
+
+  .lightning-badge {
+    position: relative;
+    border-radius: 999px;
+    padding: 2px;
+    background: conic-gradient(
+      from var(--bolt-angle),
+      transparent 0deg,
+      transparent 210deg,
+      #15803d 250deg,
+      #22c55e 295deg,
+      #86efac 335deg,
+      #22c55e 360deg
+    );
+    animation: boltSpin 1.35s linear infinite, boltFlicker 1.1s steps(2, end) infinite;
+  }
+
+  .lightning-badge-inner {
+    background: #071910;
+    border-radius: 999px;
+    padding: 3px 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    direction: ltr;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    color: #86efac;
+  }
+
+  .bolt-icon {
+    color: #4ade80;
+    font-size: 12px;
+    line-height: 1;
+    filter: drop-shadow(0 0 6px #22c55e);
+  }
+
+  .brand p {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  /* Eagle & FREENETVT Spotlight Banner */
+  .eagle-spotlight {
+    background: rgba(7, 17, 34, 0.58);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    border-radius: 22px;
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.25);
+  }
+
+  .spotlight-tg {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #7dd3fc;
+    text-transform: uppercase;
+  }
+
+  .spotlight-brand {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    direction: ltr;
+    background: linear-gradient(90deg, #38bdf8, #86efac, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
+  }
+
+  .spotlight-sub {
+    font-size: 12px;
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+
+  /* Status Banner */
+  .status-panel {
+    background: var(--surface);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(2, 132, 199, 0.28);
+    border-radius: 22px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+  }
+
+  .status-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .badge-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #14532d;
+    background: rgba(74, 222, 128, 0.28);
+    border: 1px solid rgba(22, 163, 74, 0.38);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+
+  .badge-live i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #16a34a;
+    display: block;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .metric-box {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .metric-val {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  .metric-lbl {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .pulse-bar {
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .pulse-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+    animation: sweep 2.2s ease-in-out infinite;
+  }
+
+  @keyframes sweep {
+    0% { transform: translateX(140%); }
+    100% { transform: translateX(-140%); }
+  }
+
+  /* Clients Row */
+  .clients-card {
+    background: var(--surface);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+  }
+
+  .clients-title {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .clients-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .client-chip {
+    text-decoration: none;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.84);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .client-chip:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
+
+  /* Search & Filters */
+  .toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-box {
+    width: 100%;
+    background: var(--surface-strong);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 14px;
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  }
+
+  .search-box:focus {
+    border-color: var(--primary);
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .tab {
+    background: var(--surface-strong);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .tab.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  /* Config Cards */
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .item {
+    background: var(--surface);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .item:hover {
+    border-color: rgba(2, 132, 199, 0.5);
+    background: rgba(255, 255, 255, 0.88);
+  }
+
+  .item-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .flag {
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .meta {
+    min-width: 0;
+  }
+
+  .country {
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text);
+  }
+
+  .sub {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .tag {
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 10px;
+  }
+
+  .tag-udp {
+    background: rgba(2, 132, 199, 0.16);
+    color: #0369a1;
+  }
+
+  .tag-tcp {
+    background: rgba(234, 88, 12, 0.16);
+    color: #c2410c;
+  }
+
+  .file-name {
+    direction: ltr;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+  }
+
+  .btn-dl {
+    border: none;
+    border-radius: 12px;
+    padding: 9px 13px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .btn-dl.done {
+    background: #16a34a;
+  }
+
+  /* Bottom Telegram Card */
+  .bottom-channel {
+    margin-top: 6px;
+    background: var(--surface);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(2, 132, 199, 0.28);
+    border-radius: 18px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .bottom-channel:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  .bottom-channel strong {
+    font-size: 14px;
+    font-weight: 800;
+    display: block;
+  }
+
+  .bottom-channel span {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .bottom-pill {
+    background: linear-gradient(135deg, var(--secondary), #c2410c);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 7px 13px;
+    border-radius: 11px;
+  }
+
+  /* Floating Telegram Logo */
+  .floating-tg {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0088cc, #0284c7);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(2, 132, 199, 0.38);
+    z-index: 40;
+    transition: transform 0.2s ease;
+  }
+
+  .floating-tg:hover {
+    transform: scale(1.06);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translate(-50%, 80px);
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #38bdf8;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform 0.25s ease;
+    z-index: 50;
+  }
+
+  .toast.show {
+    transform: translate(-50%, 0);
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top-card">
+      <div class="brand">
+        <div class="brand-logo" aria-label="OpenVPN Logo">
+          <svg width="40" height="40" viewBox="0 0 64 64">
+            <path d="M32 12c-11 0-20 9-20 20 0 8.2 5 15.3 12.2 18.3l3.1-7.3C22.9 41.2 19.8 37 19.8 32c0-6.7 5.5-12.2 12.2-12.2S44.2 25.3 44.2 32c0 5-3.1 9.2-7.5 11l3.1 7.3C47 47.3 52 40.2 52 32c0-11-9-20-20-20z" fill="#ffffff"/>
+            <circle cx="32" cy="32" r="6" fill="#ffffff"/>
+            <path d="M29.2 34h5.6l1.7 16.5h-9z" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>OpenVPN Panel</h1>
+          <div class="lightning-badge">
+            <span class="lightning-badge-inner">
+              <span class="bolt-icon">⚡</span>
+              <span>𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏</span>
+            </span>
+          </div>
+          <p>مدیریت و دریافت سریع فایل‌های ovpn</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="eagle-spotlight">
+      <div class="spotlight-tg">TELEGRAM</div>
+      <div class="spotlight-brand">FREENETVT</div>
+      <div class="spotlight-sub">مرجع اصلی کانفیگ‌ها و آپدیت‌های تلگرام فری‌نت‌وی‌تی</div>
+    </section>
+
+    <section class="status-panel">
+      <div class="status-top">
+        <span class="badge-live"><i></i> کانال FREENETVT فعال</span>
+        <span style="font-size:12px;color:var(--muted);font-weight:700;">بروزرسانی خودکار</span>
+      </div>
+      <div class="metrics">
+        <div class="metric-box">
+          <div class="metric-val">∞</div>
+          <div class="metric-lbl">ترافیک نامحدود</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" id="countAll">0</div>
+          <div class="metric-lbl">سرور آماده</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">UDP/TCP</div>
+          <div class="metric-lbl">پروتکل‌ها</div>
+        </div>
+      </div>
+      <div class="pulse-bar"></div>
+    </section>
+
+    <section class="clients-card">
+      <div class="clients-title">دانلود کلاینت رسمی برای سیستم‌عامل‌ها</div>
+      <div class="clients-row">
+        <a class="client-chip" href="https://play.google.com/store/apps/details?id=net.openvpn.openvpn" target="_blank">Android</a>
+        <a class="client-chip" href="https://itunes.apple.com/us/app/openvpn-connect/id590379981?mt=8" target="_blank">iOS</a>
+        <a class="client-chip" href="https://swupdate.openvpn.org/community/releases/openvpn-install-2.4.8-I602-Win10.exe" target="_blank">Windows 10/11</a>
+        <a class="client-chip" href="https://swupdate.openvpn.org/community/releases/openvpn-install-2.4.8-I602-Win7.exe" target="_blank">Windows 7/8</a>
+        <a class="client-chip" href="https://openvpn.net/downloads/openvpn-connect-v3-macos.dmg" target="_blank">macOS</a>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input id="searchBox" class="search-box" type="text" placeholder="جستجو بر اساس کشور، نام فایل یا پروتکل...">
+      <div class="tabs">
+        <button class="tab active" data-proto="ALL">همه</button>
+        <button class="tab" data-proto="UDP">UDP</button>
+        <button class="tab" data-proto="TCP">TCP</button>
+      </div>
+    </section>
+
+    <main id="list" class="list"></main>
+
+    <a class="bottom-channel" href="https://t.me/vpnclientpro3" target="_blank">
+      <div>
+        <strong>تلگرام FREENETVT</strong>
+        <span>عضویت برای دریافت کانفیگ‌های جدید و اطلاع‌رسانی</span>
+      </div>
+      <span class="bottom-pill">عضویت</span>
+    </a>
+  </div>
+
+  <a class="floating-tg" href="https://t.me/vpnclientpro3" target="_blank" aria-label="تلگرام FREENETVT">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+    </svg>
+  </a>
+
+  <div id="toast" class="toast">فایل دانلود شد</div>
+
+  <script>
+    const SAMPLE_CONFIGS = [
+      {
+        filename: "DE-Fast-01.ovpn",
+        flag: "🇩🇪",
+        country: "آلمان",
+        proto: "UDP",
+        content: "client\ndev tun\nproto udp\nremote de-01.example.invalid 1194\nresolv-retry infinite\nnobind\npersist-key\npersist-tun\nverb 3\n"
+      },
+      {
+        filename: "NL-Edge-02.ovpn",
+        flag: "🇳🇱",
+        country: "هلند",
+        proto: "TCP",
+        content: "client\ndev tun\nproto tcp\nremote nl-02.example.invalid 443\nresolv-retry infinite\nnobind\npersist-key\npersist-tun\nverb 3\n"
+      },
+      {
+        filename: "FI-Node-03.ovpn",
+        flag: "🇫🇮",
+        country: "فنلاند",
+        proto: "UDP",
+        content: "client\ndev tun\nproto udp\nremote fi-03.example.invalid 1194\nresolv-retry infinite\nnobind\npersist-key\npersist-tun\nverb 3\n"
+      },
+      {
+        filename: "US-West-04.ovpn",
+        flag: "🇺🇸",
+        country: "آمریکا",
+        proto: "TCP",
+        content: "client\ndev tun\nproto tcp\nremote us-04.example.invalid 8443\nresolv-retry infinite\nnobind\npersist-key\npersist-tun\nverb 3\n"
+      }
+    ];
+
+    let activeProto = "ALL";
+    const downloaded = new Set();
+
+    const listEl = document.getElementById("list");
+    const searchEl = document.getElementById("searchBox");
+    const toastEl = document.getElementById("toast");
+    document.getElementById("countAll").textContent = SAMPLE_CONFIGS.length;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    function downloadFile(cfg, btn) {
+      const blob = new Blob([cfg.content], { type: "application/x-openvpn-profile" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = cfg.filename;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      downloaded.add(cfg.filename);
+      btn.textContent = "دانلود شد";
+      btn.classList.add("done");
+      showToast(`${cfg.filename} ذخیره شد`);
+    }
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = SAMPLE_CONFIGS.filter(item => {
+        const matchProto = activeProto === "ALL" || item.proto === activeProto;
+        const matchText = !q ||
+          item.country.toLowerCase().includes(q) ||
+          item.filename.toLowerCase().includes(q) ||
+          item.proto.toLowerCase().includes(q);
+        return matchProto && matchText;
+      });
+
+      listEl.innerHTML = "";
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px;">موردی یافت نشد.</div>`;
+        return;
+      }
+
+      filtered.forEach(cfg => {
+        const card = document.createElement("div");
+        card.className = "item";
+
+        const info = document.createElement("div");
+        info.className = "item-info";
+        info.innerHTML = `
+          <span class="flag">${cfg.flag}</span>
+          <div class="meta">
+            <div class="country">${cfg.country}</div>
+            <div class="sub">
+              <span class="tag ${cfg.proto === "UDP" ? "tag-udp" : "tag-tcp"}">${cfg.proto}</span>
+              <span class="file-name">${cfg.filename}</span>
+            </div>
+          </div>
+        `;
+
+        const btn = document.createElement("button");
+        const isDone = downloaded.has(cfg.filename);
+        btn.className = `btn-dl ${isDone ? "done" : ""}`;
+        btn.textContent = isDone ? "دانلود شد" : "دریافت";
+        btn.addEventListener("click", () => downloadFile(cfg, btn));
+
+        card.append(info, btn);
+        listEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeProto = tab.dataset.proto;
+        render();
+      });
+    });
+
+    searchEl.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
