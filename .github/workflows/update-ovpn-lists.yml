@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - master
     paths:
       - "ovpn/Configs1/*.ovpn"
       - "ovpn/configs2/*.ovpn"
@@ -20,10 +19,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Update list.txt inside each OVPN folder
-        shell: python3
+        shell: bash
         run: |
+          python3 - << 'EOF'
           from pathlib import Path
           import re
 
@@ -64,7 +66,8 @@ jobs:
               for code, (flag, name) in COUNTRY_MAP.items():
                   if code in upper:
                       return name, flag
-              return stem[:20] or "Config", "🌐"
+              clean_stem = re.sub(r"[^\w\s-]", "", stem).strip()
+              return clean_stem[:20] or "Config", "🌐"
 
           def detect_proto(filepath: Path, filename: str) -> str:
               if re.search(r"tcp", filename, re.I):
@@ -77,12 +80,8 @@ jobs:
                   pass
               return "UDP"
 
-          changed = False
-
           for folder in FOLDERS:
-              if not folder.exists():
-                  continue
-
+              folder.mkdir(parents=True, exist_ok=True)
               list_path = folder / "list.txt"
               existing_by_file = {}
 
@@ -119,17 +118,16 @@ jobs:
 
               if new_content != old_content:
                   list_path.write_text(new_content, encoding="utf-8")
-                  changed = True
-
-          if not changed:
-              print("No changes in list.txt files.")
+          EOF
 
       - name: Commit updated list.txt files
+        shell: bash
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add ovpn/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
             git commit -m "chore: auto-update list.txt for OVPN folders"
-            git push
+            git pull --rebase origin main
+            git push origin main
           fi
