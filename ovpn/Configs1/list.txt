@@ -1,4 +1,2 @@
-آلمان | 🇩🇪 | UDP | S1-DE-01.ovpn | user_s1 | pass_s1
-هلند | 🇳🇱 | TCP | S1-NL-02.ovpn | user_s1 | pass_s1
-فنلاند | 🇫🇮 | UDP | S1-FI-03.ovpn
-آمریکا | 🇺🇸 | TCP | S1-US-04.ovpn | - | -
+آلمان | 🇩🇪 | UDP | S1-DE-01.ovpn
+هلند | 🇳🇱 | TCP | S1-NL-02.ovpn
