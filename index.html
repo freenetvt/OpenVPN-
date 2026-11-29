@@ -731,6 +731,7 @@
 
     const LOGO_FOLDER = "./logo/";
 
+    // هر کشو یوزرنیم و پسورد مخصوص خودش را دارد و روی تمام کانفیگ‌های همان کشو اعمال می‌شود
     const DRAWER_FOLDERS = [
       {
         id: "series-1",
@@ -849,6 +850,9 @@
 
     function buildDefaultDrawerConfigs(drawerCfg, sIdx) {
       const baseCred = drawerCfg.defaultCreds || { username: "", password: "" };
+      const username = normalizeCredValue(baseCred.username);
+      const password = normalizeCredValue(baseCred.password);
+
       return FALLBACK_COUNTRIES.map((c, idx) => {
         const proto = (idx + sIdx) % 2 === 0 ? "UDP" : "TCP";
         const num = String(idx + 1).padStart(2, "0");
@@ -860,8 +864,8 @@
           flag: c.flag,
           country: c.country,
           proto,
-          username: normalizeCredValue(baseCred.username),
-          password: normalizeCredValue(baseCred.password)
+          username,
+          password
         };
       });
     }
@@ -875,6 +879,8 @@
       if (!lines.length) return [];
 
       const baseCred = drawerCfg.defaultCreds || { username: "", password: "" };
+      const username = normalizeCredValue(baseCred.username);
+      const password = normalizeCredValue(baseCred.password);
 
       return lines.map((line, idx) => {
         const parts = line.split("|").map(p => p.trim());
@@ -882,24 +888,17 @@
         let rawFlag = "";
         let proto = "UDP";
         let filename = `Config-${String(idx + 1).padStart(2, "0")}.ovpn`;
-        let username = "";
-        let password = "";
 
         if (parts.length >= 4) {
           rawCountry = parts[0];
           rawFlag = parts[1];
           proto = /tcp/i.test(parts[2]) ? "TCP" : "UDP";
           filename = parts[3].endsWith(".ovpn") ? parts[3] : `${parts[3]}.ovpn`;
-          username = normalizeCredValue(parts[4]);
-          password = normalizeCredValue(parts[5]);
         } else {
           const ovpnMatch = line.match(/([A-Za-z0-9._-]+\.ovpn)/i);
           filename = ovpnMatch ? ovpnMatch[1] : `Config-${String(idx + 1).padStart(2, "0")}.ovpn`;
           proto = /\btcp\b/i.test(line) ? "TCP" : "UDP";
         }
-
-        if (!username) username = normalizeCredValue(baseCred.username);
-        if (!password) password = normalizeCredValue(baseCred.password);
 
         const { country, flag } = detectCountryAndFlag(rawCountry, rawFlag, filename);
 
