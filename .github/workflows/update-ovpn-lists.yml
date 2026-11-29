@@ -34,11 +34,13 @@ jobs:
           ]
 
           COUNTRY_MAP = {
+              "FR": ("🇫🇷", "فرانسه"),
+              "ID": ("🇮🇩", "اندونزی"),
+              "MX": ("🇲🇽", "مکزیک"),
               "DE": ("🇩🇪", "آلمان"),
               "NL": ("🇳🇱", "هلند"),
               "FI": ("🇫🇮", "فنلاند"),
               "US": ("🇺🇸", "آمریکا"),
-              "FR": ("🇫🇷", "فرانسه"),
               "GB": ("🇬🇧", "بریتانیا"),
               "UK": ("🇬🇧", "بریتانیا"),
               "CA": ("🇨🇦", "کانادا"),
@@ -51,15 +53,21 @@ jobs:
           }
 
           def detect_country_flag(filename: str):
+              stem = Path(filename).stem
+              m = re.match(r"^([A-Za-z]{2})", stem)
+              if m:
+                  code = m.group(1).upper()
+                  if code in COUNTRY_MAP:
+                      flag, name = COUNTRY_MAP[code]
+                      return name, flag
               upper = filename.upper()
               for code, (flag, name) in COUNTRY_MAP.items():
-                  if re.search(rf"(^|[-_]){code}([-_.]|$)", upper):
+                  if code in upper:
                       return name, flag
-              base = Path(filename).stem
-              return base, "🌐"
+              return stem[:20] or "Config", "🌐"
 
           def detect_proto(filepath: Path, filename: str) -> str:
-              if re.search(r"(^|[-_])tcp([-.]|$)", filename, re.I):
+              if re.search(r"tcp", filename, re.I):
                   return "TCP"
               try:
                   text = filepath.read_text(encoding="utf-8", errors="ignore")
@@ -97,12 +105,10 @@ jobs:
                   fname = fpath.name
                   if fname in existing_by_file:
                       parts = existing_by_file[fname]
-                      country = parts[0] if len(parts) > 0 and parts[0] else detect_country_flag(fname)[0]
-                      flag = parts[1] if len(parts) > 1 and parts[1] else detect_country_flag(fname)[1]
-                      proto = parts[2].upper() if len(parts) > 2 and parts[2].upper() in ("UDP", "TCP") else detect_proto(fpath, fname)
-                      extra = parts[4:] if len(parts) > 4 else []
-                      row = [country, flag, proto, fname] + [x for x in extra if x]
-                      new_lines.append(" | ".join(row))
+                      country = parts[0] if parts[0] else detect_country_flag(fname)[0]
+                      flag = parts[1] if parts[1] else detect_country_flag(fname)[1]
+                      proto = parts[2].upper() if parts[2].upper() in ("UDP", "TCP") else detect_proto(fpath, fname)
+                      new_lines.append(f"{country} | {flag} | {proto} | {fname}")
                   else:
                       country, flag = detect_country_flag(fname)
                       proto = detect_proto(fpath, fname)
