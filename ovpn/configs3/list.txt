@@ -1,4 +1,2 @@
-اتریش | 🇦🇹 | UDP | S3-AT-01.ovpn
-ژاپن | 🇯🇵 | TCP | S3-JP-02.ovpn | user_s3 | pass_s3
-ترکیه | 🇹🇷 | UDP | S3-TR-03.ovpn | - | -
-امارات | 🇦🇪 | TCP | S3-AE-04.ovpn | user_s3 | pass_s3
+آلمان | 🇩🇪 | UDP | S1-DE-01.ovpn
+هلند | 🇳🇱 | TCP | S1-NL-02.ovpn
