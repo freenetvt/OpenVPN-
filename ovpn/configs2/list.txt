@@ -1,0 +1,4 @@
+فرانسه | 🇫🇷 | UDP | S2-FR-01.ovpn | user_s2 | pass_s2
+بریتانیا | 🇬🇧 | TCP | S2-GB-02.ovpn
+کانادا | 🇨🇦 | UDP | S2-CA-03.ovpn | user_s2 | pass_s2
+سوئد | 🇸🇪 | TCP | S2-SE-04.ovpn | - | -
