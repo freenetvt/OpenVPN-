@@ -39,11 +39,11 @@
     padding: 20px 14px 96px;
   }
 
-  /* Fixed background layer so opening/closing drawers never stretches or shifts the image */
+  /* Fixed background layer that stays visible and never stretches when drawers open */
   .bg-layer {
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
     pointer-events: none;
     background-color: var(--bg-base);
     background-image:
@@ -60,6 +60,8 @@
   }
 
   .wrap {
+    position: relative;
+    z-index: 1;
     max-width: 540px;
     margin: 0 auto;
     display: flex;
@@ -265,7 +267,7 @@
     white-space: nowrap;
     padding: 8px 13px;
     border-radius: 11px;
-    background: rgba(6, 13, 26, 0.44);
+    background: rgba(6, 13, 26, 0.48);
     border: 1.5px solid var(--orange-bright);
     box-shadow: 0 0 12px rgba(255, 107, 0, 0.25);
     text-shadow: var(--text-shadow-strong);
@@ -287,7 +289,7 @@
 
   .search-input {
     width: 100%;
-    background: rgba(6, 13, 26, 0.45);
+    background: rgba(6, 13, 26, 0.48);
     border: 1px solid rgba(255, 140, 36, 0.45);
     border-radius: 13px;
     padding: 11px 14px;
@@ -314,8 +316,8 @@
   }
 
   .proto-btn {
-    background: linear-gradient(135deg, rgba(255, 107, 0, 0.78), rgba(234, 88, 12, 0.78));
-    border: 1px solid rgba(255, 190, 120, 0.55);
+    background: rgba(6, 13, 26, 0.48);
+    border: 1.5px solid rgba(255, 140, 36, 0.65);
     color: #ffffff;
     padding: 8px;
     border-radius: 11px;
@@ -323,13 +325,13 @@
     font-weight: 800;
     cursor: pointer;
     text-shadow: var(--text-shadow-strong);
-    transition: transform 0.15s, box-shadow 0.2s;
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
   }
 
   .proto-btn.active {
-    background: linear-gradient(135deg, var(--orange-bright), var(--orange-dark));
-    border-color: #ffffff;
-    box-shadow: 0 0 16px rgba(255, 107, 0, 0.55);
+    background: rgba(255, 107, 0, 0.24);
+    border-color: var(--orange-bright);
+    box-shadow: 0 0 14px rgba(255, 107, 0, 0.4);
   }
 
   /* Drawer Series Sections */
@@ -341,17 +343,17 @@
 
   .drawer-box {
     border-radius: 16px;
-    border: 1px solid rgba(255, 140, 36, 0.35);
-    background: rgba(6, 13, 26, 0.34);
+    border: 1px solid rgba(226, 232, 240, 0.22);
+    background: rgba(6, 13, 26, 0.36);
     overflow: hidden;
   }
 
   .drawer-trigger {
     width: 100%;
-    background: linear-gradient(135deg, rgba(255, 107, 0, 0.85), rgba(234, 88, 12, 0.85));
+    background: rgba(6, 13, 26, 0.52);
     border: none;
     color: #ffffff;
-    padding: 14px 16px;
+    padding: 13px 15px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -360,11 +362,23 @@
     font-weight: 900;
     cursor: pointer;
     text-shadow: var(--text-shadow-strong);
-    transition: filter 0.2s;
+    transition: background 0.2s;
   }
 
   .drawer-trigger:hover {
-    filter: brightness(1.06);
+    background: rgba(6, 13, 26, 0.68);
+  }
+
+  /* Orange-bordered pill background around each series label */
+  .series-label-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 13px;
+    border-radius: 11px;
+    background: rgba(6, 13, 26, 0.58);
+    border: 1.5px solid var(--orange-bright);
+    box-shadow: 0 0 12px rgba(255, 107, 0, 0.26);
+    color: #ffffff;
   }
 
   .drawer-meta {
@@ -376,16 +390,16 @@
   .drawer-count {
     font-size: 11px;
     font-weight: 800;
-    padding: 2px 9px;
-    border-radius: 999px;
-    background: rgba(6, 13, 26, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: rgba(6, 13, 26, 0.55);
+    border: 1px solid rgba(255, 140, 36, 0.55);
     color: #ffffff;
   }
 
   .drawer-arrow {
     font-size: 13px;
-    color: #ffffff;
+    color: var(--orange-bright);
     transition: transform 0.22s ease;
   }
 
@@ -398,7 +412,7 @@
     padding: 10px 12px 12px;
     flex-direction: column;
     gap: 9px;
-    border-top: 1px solid rgba(255, 140, 36, 0.25);
+    border-top: 1px solid rgba(226, 232, 240, 0.14);
   }
 
   .drawer-box.open .drawer-content {
@@ -406,7 +420,7 @@
   }
 
   .cfg-row {
-    background: rgba(6, 13, 26, 0.42);
+    background: rgba(6, 13, 26, 0.44);
     border: 1px solid rgba(226, 232, 240, 0.2);
     border-radius: 14px;
     padding: 11px 13px;
@@ -419,7 +433,7 @@
 
   .cfg-row:hover {
     border-color: var(--orange-bright);
-    background: rgba(6, 13, 26, 0.58);
+    background: rgba(6, 13, 26, 0.6);
   }
 
   .cfg-left {
@@ -487,37 +501,38 @@
     max-width: 145px;
   }
 
-  /* Solid Orange Config Download Button */
+  /* Dark background with orange border around the button text */
   .action-btn {
-    border: 1.5px solid rgba(255, 210, 160, 0.75);
-    border-radius: 10px;
+    border: 1.5px solid var(--orange-bright);
+    border-radius: 11px;
     padding: 8px 13px;
     font-size: 12px;
     font-weight: 900;
     cursor: pointer;
-    background: linear-gradient(135deg, var(--orange-bright), var(--orange-dark));
+    background: rgba(6, 13, 26, 0.52);
     color: #ffffff;
     flex-shrink: 0;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 14px rgba(255, 107, 0, 0.35);
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
-    transition: transform 0.15s, filter 0.2s;
+    box-shadow: 0 0 12px rgba(255, 107, 0, 0.25);
+    text-shadow: var(--text-shadow-strong);
+    transition: transform 0.15s, background 0.2s, border-color 0.2s;
   }
 
   .action-btn:hover {
-    filter: brightness(1.08);
+    background: rgba(255, 107, 0, 0.24);
+    border-color: #ffae52;
     transform: translateY(-1px);
   }
 
   .action-btn.done {
-    background: linear-gradient(135deg, #16a34a, #15803d);
-    border-color: rgba(187, 247, 208, 0.75);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), 0 0 12px rgba(22, 163, 74, 0.4);
+    background: rgba(21, 128, 61, 0.35);
+    border-color: #4ade80;
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
   }
 
   /* Bottom Telegram Link */
   .bottom-tg {
     margin-top: 4px;
-    background: rgba(6, 13, 26, 0.44);
+    background: rgba(6, 13, 26, 0.48);
     border: 1.5px solid var(--orange-bright);
     border-radius: 16px;
     padding: 13px 15px;
@@ -548,14 +563,14 @@
   }
 
   .bottom-tag {
-    background: linear-gradient(135deg, var(--orange-bright), var(--orange-dark));
-    border: 1px solid rgba(255, 210, 160, 0.7);
+    background: rgba(6, 13, 26, 0.58);
+    border: 1.5px solid var(--orange-bright);
     color: #ffffff;
     font-size: 12px;
     font-weight: 900;
     padding: 7px 14px;
     border-radius: 10px;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    text-shadow: var(--text-shadow-strong);
   }
 
   /* Floating Telegram Icon */
@@ -566,19 +581,20 @@
     width: 54px;
     height: 54px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--orange-bright), var(--orange-dark));
-    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    background: rgba(6, 13, 26, 0.72);
+    border: 2px solid var(--orange-bright);
     color: #ffffff;
     display: grid;
     place-items: center;
     text-decoration: none;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 107, 0, 0.5);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65), 0 0 16px rgba(255, 107, 0, 0.45);
     z-index: 40;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, background 0.2s;
   }
 
   .float-tg:hover {
     transform: scale(1.07);
+    background: rgba(255, 107, 0, 0.28);
   }
 </style>
 </head>
@@ -749,7 +765,7 @@
         trigger.type = "button";
         trigger.className = "drawer-trigger";
         trigger.innerHTML = `
-          <span>${series.title}</span>
+          <span class="series-label-pill">${series.title}</span>
           <span class="drawer-meta">
             <span class="drawer-count">${filtered.length} کانفیگ</span>
             <span class="drawer-arrow">▾</span>
@@ -817,4 +833,4 @@
     render();
   </script>
 </body>
-          </html>
+</html>
