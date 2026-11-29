@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>OpenVPN Panel | FREENETVT</title>
+<meta name="theme-color" content="#040a16">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="FREENETVT OpenVPN- Config Panel">
+<title>OpenVPN- | FREENETVT</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -39,7 +42,6 @@
     padding: 20px 14px 96px;
   }
 
-  /* Fixed background layer that stays visible and never stretches when drawers open */
   .bg-layer {
     position: fixed;
     inset: 0;
@@ -51,7 +53,7 @@
         180deg,
         rgba(4, 10, 22, 0.34) 0%,
         rgba(4, 10, 22, 0.46) 50%,
-        rgba(4, 10, 22, 0.66) 100%
+        rgba(4, 10, 22, 0.68) 100%
       ),
       url("./1000096880.jpg");
     background-position: center center;
@@ -69,7 +71,6 @@
     gap: 18px;
   }
 
-  /* Direct-on-background Header */
   .hero-header {
     display: flex;
     align-items: center;
@@ -106,7 +107,6 @@
     text-shadow: var(--text-shadow-strong);
   }
 
-  /* Lightning Green Rotating Border Badge */
   @property --bolt-angle {
     syntax: '<angle>';
     initial-value: 0deg;
@@ -169,7 +169,6 @@
     text-shadow: var(--text-shadow-strong);
   }
 
-  /* Direct Overlay Title Block */
   .overlay-banner {
     text-align: center;
     padding: 10px 6px 4px;
@@ -205,7 +204,6 @@
     text-shadow: var(--text-shadow-strong);
   }
 
-  /* Minimalist Transparent Stats Strip */
   .stats-strip {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -237,11 +235,10 @@
     text-shadow: var(--text-shadow-strong);
   }
 
-  /* Clients Outlined Orange Links */
   .clients-block {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
 
   .block-label {
@@ -254,9 +251,38 @@
 
   .clients-list {
     display: flex;
-    gap: 8px;
+    align-items: flex-end;
+    gap: 10px;
     overflow-x: auto;
-    padding-bottom: 4px;
+    padding-bottom: 6px;
+  }
+
+  .client-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .client-logo-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(6, 13, 26, 0.62);
+    border: 1px solid rgba(255, 140, 36, 0.5);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+    display: grid;
+    place-items: center;
+    padding: 5px;
+    overflow: hidden;
+  }
+
+  .client-logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
   }
 
   .os-link {
@@ -280,7 +306,6 @@
     transform: translateY(-1px);
   }
 
-  /* Search & Filter Over Background */
   .filter-area {
     display: flex;
     flex-direction: column;
@@ -334,7 +359,6 @@
     box-shadow: 0 0 14px rgba(255, 107, 0, 0.4);
   }
 
-  /* Drawer Series Sections */
   .series-stack {
     display: flex;
     flex-direction: column;
@@ -369,7 +393,6 @@
     background: rgba(6, 13, 26, 0.68);
   }
 
-  /* Orange-bordered pill background around each series label */
   .series-label-pill {
     display: inline-flex;
     align-items: center;
@@ -466,6 +489,7 @@
   .cfg-sub {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
     margin-top: 4px;
     font-size: 11px;
@@ -501,7 +525,34 @@
     max-width: 145px;
   }
 
-  /* Dark background with orange border around the button text */
+  .cred-box {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .cred-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: rgba(6, 13, 26, 0.62);
+    border: 1px solid rgba(255, 140, 36, 0.45);
+    color: #ffedd5;
+    cursor: pointer;
+  }
+
+  .cred-pill.no-auth {
+    border-color: rgba(148, 163, 184, 0.4);
+    color: #cbd5e1;
+    cursor: default;
+  }
+
   .action-btn {
     border: 1.5px solid var(--orange-bright);
     border-radius: 11px;
@@ -529,7 +580,6 @@
     box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
   }
 
-  /* Bottom Telegram Link */
   .bottom-tg {
     margin-top: 4px;
     background: rgba(6, 13, 26, 0.48);
@@ -573,7 +623,6 @@
     text-shadow: var(--text-shadow-strong);
   }
 
-  /* Floating Telegram Icon */
   .float-tg {
     position: fixed;
     bottom: 20px;
@@ -602,7 +651,7 @@
   <div class="bg-layer" aria-hidden="true"></div>
   <div class="wrap">
     <header class="hero-header">
-      <div class="ovpn-circle-logo" aria-label="OpenVPN Logo">
+      <div class="ovpn-circle-logo" aria-label="OpenVPN- Logo">
         <svg width="42" height="42" viewBox="0 0 64 64">
           <path d="M32 12c-11 0-20 9-20 20 0 8.2 5 15.3 12.2 18.3l3.1-7.3C22.9 41.2 19.8 37 19.8 32c0-6.7 5.5-12.2 12.2-12.2S44.2 25.3 44.2 32c0 5-3.1 9.2-7.5 11l3.1 7.3C47 47.3 52 40.2 52 32c0-11-9-20-20-20z" fill="#ffffff"/>
           <circle cx="32" cy="32" r="6" fill="#ffffff"/>
@@ -610,14 +659,14 @@
         </svg>
       </div>
       <div class="hero-titles">
-        <h1>OpenVPN Panel</h1>
+        <h1>OpenVPN- Panel</h1>
         <div class="lightning-wrap">
           <div class="lightning-inner">
             <span class="bolt-glyph">⚡</span>
             <span>𝙁𝙍𝙀𝙀𝙉𝙀𝙏𝙑𝙏</span>
           </div>
         </div>
-        <p class="hero-caption">دریافت مستقیم کانفیگ‌های OpenVPN</p>
+        <p class="hero-caption">دریافت مستقیم کانفیگ‌های OpenVPN-</p>
       </div>
     </header>
 
@@ -644,17 +693,11 @@
 
     <section class="clients-block">
       <div class="block-label">دانلود کلاینت OpenVPN</div>
-      <div class="clients-list">
-        <a class="os-link" href="https://play.google.com/store/apps/details?id=net.openvpn.openvpn" target="_blank">Android</a>
-        <a class="os-link" href="https://itunes.apple.com/us/app/openvpn-connect/id590379981?mt=8" target="_blank">iOS</a>
-        <a class="os-link" href="https://swupdate.openvpn.org/community/releases/openvpn-install-2.4.8-I602-Win10.exe" target="_blank">Windows 10/11</a>
-        <a class="os-link" href="https://swupdate.openvpn.org/community/releases/openvpn-install-2.4.8-I602-Win7.exe" target="_blank">Windows 7/8</a>
-        <a class="os-link" href="https://openvpn.net/downloads/openvpn-connect-v3-macos.dmg" target="_blank">macOS</a>
-      </div>
+      <div class="clients-list" id="clientsList"></div>
     </section>
 
     <section class="filter-area">
-      <input id="searchInput" class="search-input" type="text" placeholder="جستجوی کشور، نام فایل یا پروتکل...">
+      <input id="searchInput" class="search-input" type="text" placeholder="جستجوی کشور، نام فایل، یوزرنیم یا پروتکل...">
       <div class="proto-row">
         <button class="proto-btn active" data-proto="ALL">همه</button>
         <button class="proto-btn" data-proto="UDP">UDP</button>
@@ -680,7 +723,96 @@
   </a>
 
   <script>
-    const BASE_COUNTRIES = [
+    const REPO_META = {
+      owner: "freenetvt",
+      repo: "OpenVPN-",
+      branch: "main"
+    };
+
+    const LOGO_FOLDER = "./logo/";
+
+    const DRAWER_FOLDERS = [
+      {
+        id: "series-1",
+        title: "کانفیگ سری یک",
+        folder: "./ovpn/Configs1/",
+        listFile: "list.txt",
+        defaultCreds: { username: "", password: "" }
+      },
+      {
+        id: "series-2",
+        title: "کانفیگ سری دو",
+        folder: "./ovpn/configs2/",
+        listFile: "list.txt",
+        defaultCreds: { username: "", password: "" }
+      },
+      {
+        id: "series-3",
+        title: "کانفیگ سری سه",
+        folder: "./ovpn/configs3/",
+        listFile: "list.txt",
+        defaultCreds: { username: "", password: "" }
+      }
+    ];
+
+    const CLIENT_ITEMS = [
+      { label: "Android", logo: "android.png", url: "https://play.google.com/store/apps/details?id=net.openvpn.openvpn" },
+      { label: "iOS", logo: "ios.png", url: "https://itunes.apple.com/us/app/openvpn-connect/id590379981?mt=8" },
+      { label: "Windows 10/11", logo: "win10.png", url: "https://swupdate.openvpn.org/community/releases/openvpn-install-2.4.8-I602-Win10.exe" },
+      { label: "Windows 7/8", logo: "win7.png", url: "https://swupdate.openvpn.org/community/releases/openvpn-install-2.4.8-I602-Win7.exe" },
+      { label: "macOS", logo: "macos.png", url: "https://openvpn.net/downloads/openvpn-connect-v3-macos.dmg" }
+    ];
+
+    function renderClients() {
+      const clientsListEl = document.getElementById("clientsList");
+      clientsListEl.innerHTML = "";
+
+      CLIENT_ITEMS.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "client-card";
+
+        const logoBox = document.createElement("div");
+        logoBox.className = "client-logo-box";
+
+        const img = document.createElement("img");
+        img.src = `${LOGO_FOLDER}${item.logo}`;
+        img.alt = item.label;
+        img.addEventListener("error", () => {
+          logoBox.style.display = "none";
+        });
+
+        logoBox.appendChild(img);
+
+        const link = document.createElement("a");
+        link.className = "os-link";
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = item.label;
+
+        card.append(logoBox, link);
+        clientsListEl.appendChild(card);
+      });
+    }
+
+    const FLAG_BY_CODE = {
+      DE: { flag: "🇩🇪", country: "آلمان" },
+      NL: { flag: "🇳🇱", country: "هلند" },
+      FI: { flag: "🇫🇮", country: "فنلاند" },
+      US: { flag: "🇺🇸", country: "آمریکا" },
+      FR: { flag: "🇫🇷", country: "فرانسه" },
+      GB: { flag: "🇬🇧", country: "بریتانیا" },
+      UK: { flag: "🇬🇧", country: "بریتانیا" },
+      CA: { flag: "🇨🇦", country: "کانادا" },
+      SE: { flag: "🇸🇪", country: "سوئد" },
+      AT: { flag: "🇦🇹", country: "اتریش" },
+      JP: { flag: "🇯🇵", country: "ژاپن" },
+      TR: { flag: "🇹🇷", country: "ترکیه" },
+      AE: { flag: "🇦🇪", country: "امارات" },
+      SG: { flag: "🇸🇬", country: "سنگاپور" }
+    };
+
+    const FALLBACK_COUNTRIES = [
       { flag: "🇩🇪", country: "آلمان", code: "DE" },
       { flag: "🇳🇱", country: "هلند", code: "NL" },
       { flag: "🇫🇮", country: "فنلاند", code: "FI" },
@@ -693,27 +825,102 @@
       { flag: "🇯🇵", country: "ژاپن", code: "JP" }
     ];
 
-    const SERIES_DATA = [1, 2, 3].map((seriesNum, sIdx) => {
-      const titles = ["کانفیگ سری یک", "کانفیگ سری دو", "کانفیگ سری سه"];
-      const configs = BASE_COUNTRIES.map((c, idx) => {
+    function normalizeCredValue(val) {
+      const cleaned = (val || "").trim();
+      if (!cleaned || /^(-|none|null|بدون\s*یوزر\s*پسورد|ندارد)$/i.test(cleaned)) {
+        return "";
+      }
+      return cleaned;
+    }
+
+    function detectCountryAndFlag(rawCountry, rawFlag, filename) {
+      const upperName = filename.toUpperCase();
+      let matched = null;
+      for (const [code, info] of Object.entries(FLAG_BY_CODE)) {
+        if (upperName.includes(`-${code}-`) || upperName.startsWith(`${code}-`) || upperName.includes(`_${code}_`)) {
+          matched = info;
+          break;
+        }
+      }
+      const country = (rawCountry || "").trim() || (matched ? matched.country : filename.replace(/\.ovpn$/i, ""));
+      const flag = (rawFlag || "").trim() || (matched ? matched.flag : "🌐");
+      return { country, flag };
+    }
+
+    function buildDefaultDrawerConfigs(drawerCfg, sIdx) {
+      const baseCred = drawerCfg.defaultCreds || { username: "", password: "" };
+      return FALLBACK_COUNTRIES.map((c, idx) => {
         const proto = (idx + sIdx) % 2 === 0 ? "UDP" : "TCP";
-        const port = proto === "UDP" ? 1194 : 443;
         const num = String(idx + 1).padStart(2, "0");
-        const filename = `S${seriesNum}-${c.code}-${num}.ovpn`;
+        const filename = `${c.code}-${num}.ovpn`;
         return {
+          key: `${drawerCfg.id}:${filename}`,
           filename,
+          url: `${drawerCfg.folder}${filename}`,
           flag: c.flag,
           country: c.country,
           proto,
-          content: `client\ndev tun\nproto ${proto.toLowerCase()}\nremote s${seriesNum}-${c.code.toLowerCase()}-${num}.example.invalid ${port}\nresolv-retry infinite\nnobind\npersist-key\npersist-tun\nverb 3\n`
+          username: normalizeCredValue(baseCred.username),
+          password: normalizeCredValue(baseCred.password)
         };
       });
-      return {
-        id: `series-${seriesNum}`,
-        title: titles[sIdx],
-        configs
-      };
-    });
+    }
+
+    function parseFolderList(text, drawerCfg) {
+      const lines = text
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(l => l && !l.startsWith("#"));
+
+      if (!lines.length) return [];
+
+      const baseCred = drawerCfg.defaultCreds || { username: "", password: "" };
+
+      return lines.map((line, idx) => {
+        const parts = line.split("|").map(p => p.trim());
+        let rawCountry = "";
+        let rawFlag = "";
+        let proto = "UDP";
+        let filename = `Config-${String(idx + 1).padStart(2, "0")}.ovpn`;
+        let username = "";
+        let password = "";
+
+        if (parts.length >= 4) {
+          rawCountry = parts[0];
+          rawFlag = parts[1];
+          proto = /tcp/i.test(parts[2]) ? "TCP" : "UDP";
+          filename = parts[3].endsWith(".ovpn") ? parts[3] : `${parts[3]}.ovpn`;
+          username = normalizeCredValue(parts[4]);
+          password = normalizeCredValue(parts[5]);
+        } else {
+          const ovpnMatch = line.match(/([A-Za-z0-9._-]+\.ovpn)/i);
+          filename = ovpnMatch ? ovpnMatch[1] : `Config-${String(idx + 1).padStart(2, "0")}.ovpn`;
+          proto = /\btcp\b/i.test(line) ? "TCP" : "UDP";
+        }
+
+        if (!username) username = normalizeCredValue(baseCred.username);
+        if (!password) password = normalizeCredValue(baseCred.password);
+
+        const { country, flag } = detectCountryAndFlag(rawCountry, rawFlag, filename);
+
+        return {
+          key: `${drawerCfg.id}:${filename}`,
+          filename,
+          url: `${drawerCfg.folder}${encodeURIComponent(filename)}`,
+          flag,
+          country,
+          proto,
+          username,
+          password
+        };
+      });
+    }
+
+    let seriesData = DRAWER_FOLDERS.map((d, idx) => ({
+      id: d.id,
+      title: d.title,
+      configs: buildDefaultDrawerConfigs(d, idx)
+    }));
 
     let activeProto = "ALL";
     const downloaded = new Set();
@@ -721,19 +928,33 @@
 
     const containerEl = document.getElementById("seriesContainer");
     const searchEl = document.getElementById("searchInput");
-    const totalConfigsCount = SERIES_DATA.reduce((acc, s) => acc + s.configs.length, 0);
-    document.getElementById("cfgTotal").textContent = totalConfigsCount;
+    const totalEl = document.getElementById("cfgTotal");
+
+    function updateTotalCount() {
+      const total = seriesData.reduce((acc, s) => acc + s.configs.length, 0);
+      totalEl.textContent = total;
+    }
+
+    function copyText(value, pillEl, labelText) {
+      if (!value) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).catch(() => {});
+      }
+      pillEl.textContent = "کپی شد";
+      setTimeout(() => {
+        pillEl.textContent = labelText;
+      }, 1200);
+    }
 
     function downloadFile(cfg, btn) {
-      const blob = new Blob([cfg.content], { type: "application/x-openvpn-profile" });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
+      a.href = cfg.url;
       a.download = cfg.filename;
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      a.remove();
 
-      downloaded.add(cfg.filename);
+      downloaded.add(cfg.key);
       btn.textContent = "دانلود شد";
       btn.classList.add("done");
     }
@@ -743,13 +964,14 @@
       containerEl.innerHTML = "";
       let anyMatch = false;
 
-      SERIES_DATA.forEach(series => {
+      seriesData.forEach(series => {
         const filtered = series.configs.filter(item => {
           const matchProto = activeProto === "ALL" || item.proto === activeProto;
           const matchText = !q ||
             item.country.toLowerCase().includes(q) ||
             item.filename.toLowerCase().includes(q) ||
             item.proto.toLowerCase().includes(q) ||
+            item.username.toLowerCase().includes(q) ||
             series.title.toLowerCase().includes(q);
           return matchProto && matchText;
         });
@@ -789,20 +1011,53 @@
 
           const left = document.createElement("div");
           left.className = "cfg-left";
-          left.innerHTML = `
-            <span class="cfg-flag">${cfg.flag}</span>
-            <div class="cfg-meta">
-              <div class="cfg-title">${cfg.country}</div>
-              <div class="cfg-sub">
-                <span class="badge-proto ${cfg.proto === "UDP" ? "b-udp" : "b-tcp"}">${cfg.proto}</span>
-                <span class="cfg-file">${cfg.filename}</span>
-              </div>
+
+          const meta = document.createElement("div");
+          meta.className = "cfg-meta";
+          meta.innerHTML = `
+            <div class="cfg-title">${cfg.country}</div>
+            <div class="cfg-sub">
+              <span class="badge-proto ${cfg.proto === "UDP" ? "b-udp" : "b-tcp"}">${cfg.proto}</span>
+              <span class="cfg-file">${cfg.filename}</span>
             </div>
           `;
 
+          const credBox = document.createElement("div");
+          credBox.className = "cred-box";
+
+          if (cfg.username || cfg.password) {
+            if (cfg.username) {
+              const uLabel = `یوزرنیم: ${cfg.username}`;
+              const uPill = document.createElement("button");
+              uPill.type = "button";
+              uPill.className = "cred-pill";
+              uPill.textContent = uLabel;
+              uPill.addEventListener("click", () => copyText(cfg.username, uPill, uLabel));
+              credBox.appendChild(uPill);
+            }
+            if (cfg.password) {
+              const pLabel = `پسورد: ${cfg.password}`;
+              const pPill = document.createElement("button");
+              pPill.type = "button";
+              pPill.className = "cred-pill";
+              pPill.textContent = pLabel;
+              pPill.addEventListener("click", () => copyText(cfg.password, pPill, pLabel));
+              credBox.appendChild(pPill);
+            }
+          } else {
+            const noAuth = document.createElement("span");
+            noAuth.className = "cred-pill no-auth";
+            noAuth.textContent = "بدون یوزر پسورد";
+            credBox.appendChild(noAuth);
+          }
+
+          meta.appendChild(credBox);
+          left.innerHTML = `<span class="cfg-flag">${cfg.flag}</span>`;
+          left.appendChild(meta);
+
           const btn = document.createElement("button");
           btn.type = "button";
-          const isDone = downloaded.has(cfg.filename);
+          const isDone = downloaded.has(cfg.key);
           btn.className = `action-btn ${isDone ? "done" : ""}`;
           btn.textContent = isDone ? "دانلود شد" : "دریافت";
           btn.addEventListener("click", () => downloadFile(cfg, btn));
@@ -820,6 +1075,39 @@
       }
     }
 
+    async function loadAllDrawerFolders() {
+      let updatedAny = false;
+
+      const nextSeries = await Promise.all(
+        DRAWER_FOLDERS.map(async (drawerCfg, idx) => {
+          try {
+            const targetUrl = `${drawerCfg.folder}${encodeURIComponent(drawerCfg.listFile)}?v=${Date.now()}`;
+            const res = await fetch(targetUrl, { cache: "no-store" });
+            if (!res.ok) throw new Error("not found");
+            const txt = await res.text();
+            const parsed = parseFolderList(txt, drawerCfg);
+            if (parsed.length) {
+              updatedAny = true;
+              return { id: drawerCfg.id, title: drawerCfg.title, configs: parsed };
+            }
+          } catch (_) {
+            // Keep default items for this folder when list.txt is absent or opened locally
+          }
+          return {
+            id: drawerCfg.id,
+            title: drawerCfg.title,
+            configs: buildDefaultDrawerConfigs(drawerCfg, idx)
+          };
+        })
+      );
+
+      if (updatedAny) {
+        seriesData = nextSeries;
+        updateTotalCount();
+        render();
+      }
+    }
+
     document.querySelectorAll(".proto-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".proto-btn").forEach(b => b.classList.remove("active"));
@@ -830,7 +1118,10 @@
     });
 
     searchEl.addEventListener("input", render);
+    renderClients();
+    updateTotalCount();
     render();
+    loadAllDrawerFolders();
   </script>
 </body>
-</html>
+  </html>
