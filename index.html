@@ -27,9 +27,24 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  html, body {
+    min-height: 100%;
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    overflow-x: hidden;
+  }
+
   body {
-    min-height: 100vh;
-    min-height: 100dvh;
+    position: relative;
+    padding: 20px 14px 96px;
+  }
+
+  /* Fixed background layer so opening/closing drawers never stretches or shifts the image */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background-color: var(--bg-base);
     background-image:
       linear-gradient(
@@ -39,12 +54,9 @@
         rgba(4, 10, 22, 0.66) 100%
       ),
       url("./1000096880.jpg");
-    background-position: center top;
+    background-position: center center;
     background-repeat: no-repeat;
-    background-size: cover;
-    color: var(--text-main);
-    padding: 20px 14px 86px;
-    overflow-x: hidden;
+    background-size: 100% 100%;
   }
 
   .wrap {
@@ -571,6 +583,7 @@
 </style>
 </head>
 <body>
+  <div class="bg-layer" aria-hidden="true"></div>
   <div class="wrap">
     <header class="hero-header">
       <div class="ovpn-circle-logo" aria-label="OpenVPN Logo">
@@ -688,7 +701,7 @@
 
     let activeProto = "ALL";
     const downloaded = new Set();
-    const openDrawers = new Set(["series-1"]);
+    const openDrawers = new Set();
 
     const containerEl = document.getElementById("seriesContainer");
     const searchEl = document.getElementById("searchInput");
@@ -804,4 +817,4 @@
     render();
   </script>
 </body>
-  </html>
+          </html>
