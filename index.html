@@ -7,15 +7,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-base: #060d1a;
+    --bg-base: #040a16;
     --line-subtle: rgba(226, 232, 240, 0.24);
     --line-hover: rgba(125, 211, 252, 0.65);
     --orange: #ff6b00;
     --cyan: #38bdf8;
     --silver: #e2e8f0;
     --text-main: #ffffff;
-    --text-soft: #cbd5e1;
-    --text-shadow-strong: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 22px rgba(0, 0, 0, 0.75);
+    --text-shadow-strong: 0 2px 10px rgba(0, 0, 0, 0.92), 0 0 22px rgba(0, 0, 0, 0.78);
   }
 
   * {
@@ -30,14 +29,21 @@
     min-height: 100vh;
     background-color: var(--bg-base);
     background-image:
-      linear-gradient(180deg, rgba(4, 10, 22, 0.34) 0%, rgba(4, 10, 22, 0.48) 55%, rgba(4, 10, 22, 0.68) 100%),
+      linear-gradient(180deg, rgba(4, 10, 22, 0.22) 0%, rgba(4, 10, 22, 0.36) 55%, rgba(4, 10, 22, 0.58) 100%),
       url("./1000096810.jpeg");
-    background-position: center top;
+    background-position: center 12%;
     background-repeat: no-repeat;
-    background-size: cover;
+    background-size: 100% auto;
     color: var(--text-main);
-    padding: 20px 14px 92px;
+    padding: 20px 14px 86px;
     overflow-x: hidden;
+  }
+
+  @media (orientation: landscape), (min-width: 640px) {
+    body {
+      background-size: contain;
+      background-position: center top;
+    }
   }
 
   .wrap {
@@ -151,7 +157,7 @@
   /* Direct Overlay Title Block */
   .overlay-banner {
     text-align: center;
-    padding: 12px 6px 6px;
+    padding: 10px 6px 4px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -189,11 +195,11 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
-    padding: 6px 0;
+    padding: 4px 0;
   }
 
   .stat-cell {
-    background: rgba(6, 13, 26, 0.34);
+    background: rgba(6, 13, 26, 0.28);
     border-top: 1.5px solid rgba(125, 211, 252, 0.45);
     border-bottom: 1px solid rgba(226, 232, 240, 0.16);
     border-radius: 12px;
@@ -246,7 +252,7 @@
     white-space: nowrap;
     padding: 8px 13px;
     border-radius: 11px;
-    background: rgba(6, 13, 26, 0.42);
+    background: rgba(6, 13, 26, 0.34);
     border: 1px solid var(--line-subtle);
     text-shadow: var(--text-shadow-strong);
     transition: border-color 0.2s, background 0.2s;
@@ -266,7 +272,7 @@
 
   .search-input {
     width: 100%;
-    background: rgba(6, 13, 26, 0.48);
+    background: rgba(6, 13, 26, 0.38);
     border: 1px solid var(--line-subtle);
     border-radius: 13px;
     padding: 11px 14px;
@@ -283,7 +289,7 @@
 
   .search-input:focus {
     border-color: var(--cyan);
-    background: rgba(6, 13, 26, 0.65);
+    background: rgba(6, 13, 26, 0.56);
   }
 
   .proto-row {
@@ -293,7 +299,7 @@
   }
 
   .proto-btn {
-    background: rgba(6, 13, 26, 0.42);
+    background: rgba(6, 13, 26, 0.34);
     border: 1px solid var(--line-subtle);
     color: var(--silver);
     padding: 8px;
@@ -310,18 +316,84 @@
     border-color: rgba(255, 255, 255, 0.65);
   }
 
-  /* Config Rows Over Background */
-  .cfg-list {
+  /* Drawer Series Sections */
+  .series-stack {
     display: flex;
     flex-direction: column;
+    gap: 12px;
+  }
+
+  .drawer-box {
+    border-radius: 16px;
+    border: 1px solid var(--line-subtle);
+    background: rgba(6, 13, 26, 0.28);
+    overflow: hidden;
+  }
+
+  .drawer-trigger {
+    width: 100%;
+    background: rgba(6, 13, 26, 0.42);
+    border: none;
+    color: #ffffff;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 10px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    text-shadow: var(--text-shadow-strong);
+    transition: background 0.2s;
+  }
+
+  .drawer-trigger:hover {
+    background: rgba(6, 13, 26, 0.58);
+  }
+
+  .drawer-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .drawer-count {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.22);
+    border: 1px solid rgba(125, 211, 252, 0.45);
+    color: #e0f2fe;
+  }
+
+  .drawer-arrow {
+    font-size: 13px;
+    color: var(--cyan);
+    transition: transform 0.22s ease;
+  }
+
+  .drawer-box.open .drawer-arrow {
+    transform: rotate(180deg);
+  }
+
+  .drawer-content {
+    display: none;
+    padding: 10px 12px 12px;
+    flex-direction: column;
+    gap: 9px;
+    border-top: 1px solid rgba(226, 232, 240, 0.14);
+  }
+
+  .drawer-box.open .drawer-content {
+    display: flex;
   }
 
   .cfg-row {
-    background: rgba(6, 13, 26, 0.38);
-    border: 1px solid var(--line-subtle);
-    border-radius: 16px;
-    padding: 12px 14px;
+    background: rgba(6, 13, 26, 0.34);
+    border: 1px solid rgba(226, 232, 240, 0.18);
+    border-radius: 14px;
+    padding: 11px 13px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -331,7 +403,7 @@
 
   .cfg-row:hover {
     border-color: var(--line-hover);
-    background: rgba(6, 13, 26, 0.56);
+    background: rgba(6, 13, 26, 0.52);
   }
 
   .cfg-left {
@@ -342,7 +414,7 @@
   }
 
   .cfg-flag {
-    font-size: 26px;
+    font-size: 24px;
     line-height: 1;
     filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
   }
@@ -352,7 +424,7 @@
   }
 
   .cfg-title {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     color: #ffffff;
     text-shadow: var(--text-shadow-strong);
@@ -401,8 +473,8 @@
 
   .action-btn {
     border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 11px;
-    padding: 9px 13px;
+    border-radius: 10px;
+    padding: 8px 12px;
     font-size: 12px;
     font-weight: 800;
     cursor: pointer;
@@ -419,7 +491,7 @@
   /* Bottom Telegram Link */
   .bottom-tg {
     margin-top: 4px;
-    background: rgba(6, 13, 26, 0.45);
+    background: rgba(6, 13, 26, 0.36);
     border: 1px solid var(--line-subtle);
     border-radius: 16px;
     padding: 13px 15px;
@@ -479,26 +551,6 @@
 
   .float-tg:hover {
     transform: scale(1.07);
-  }
-
-  .toast {
-    position: fixed;
-    bottom: 84px;
-    left: 50%;
-    transform: translate(-50%, 80px);
-    background: rgba(6, 13, 26, 0.92);
-    color: #ffffff;
-    border: 1px solid var(--cyan);
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    transition: transform 0.25s ease;
-    z-index: 50;
-  }
-
-  .toast.show {
-    transform: translate(-50%, 0);
   }
 </style>
 </head>
@@ -565,7 +617,7 @@
       </div>
     </section>
 
-    <main id="cfgList" class="cfg-list"></main>
+    <main id="seriesContainer" class="series-stack"></main>
 
     <a class="bottom-tg" href="https://t.me/vpnclientpro3" target="_blank">
       <div>
@@ -582,54 +634,50 @@
     </svg>
   </a>
 
-  <div id="toast" class="toast">فایل دانلود شد</div>
-
   <script>
-    const SAMPLE_CONFIGS = [
-      {
-        filename: "DE-Fast-01.ovpn",
-        flag: "🇩🇪",
-        country: "آلمان",
-        proto: "UDP",
-        content: "client\ndev tun\nproto udp\nremote de-01.example.invalid 1194\nresolv-retry infinite\nnobind\npersist-key\npersist-tun\nverb 3\n"
-      },
-      {
-        filename: "NL-Edge-02.ovpn",
-        flag: "🇳🇱",
-        country: "هلند",
-        proto: "TCP",
-        content: "client\ndev tun\nproto tcp\nremote nl-02.example.invalid 443\nresolv-retry infinite\nnobind\npersist-key\npersist-tun\nverb 3\n"
-      },
-      {
-        filename: "FI-Node-03.ovpn",
-        flag: "🇫🇮",
-        country: "فنلاند",
-        proto: "UDP",
-        content: "client\ndev tun\nproto udp\nremote fi-03.example.invalid 1194\nresolv-retry infinite\nnobind\npersist-key\npersist-tun\nverb 3\n"
-      },
-      {
-        filename: "US-West-04.ovpn",
-        flag: "🇺🇸",
-        country: "آمریکا",
-        proto: "TCP",
-        content: "client\ndev tun\nproto tcp\nremote us-04.example.invalid 8443\nresolv-retry infinite\nnobind\npersist-key\npersist-tun\nverb 3\n"
-      }
+    const BASE_COUNTRIES = [
+      { flag: "🇩🇪", country: "آلمان", code: "DE" },
+      { flag: "🇳🇱", country: "هلند", code: "NL" },
+      { flag: "🇫🇮", country: "فنلاند", code: "FI" },
+      { flag: "🇺🇸", country: "آمریکا", code: "US" },
+      { flag: "🇫🇷", country: "فرانسه", code: "FR" },
+      { flag: "🇬🇧", country: "بریتانیا", code: "GB" },
+      { flag: "🇨🇦", country: "کانادا", code: "CA" },
+      { flag: "🇸🇪", country: "سوئد", code: "SE" },
+      { flag: "🇦🇹", country: "اتریش", code: "AT" },
+      { flag: "🇯🇵", country: "ژاپن", code: "JP" }
     ];
+
+    const SERIES_DATA = [1, 2, 3].map((seriesNum, sIdx) => {
+      const titles = ["کانفیگ سری یک", "کانفیگ سری دو", "کانفیگ سری سه"];
+      const configs = BASE_COUNTRIES.map((c, idx) => {
+        const proto = (idx + sIdx) % 2 === 0 ? "UDP" : "TCP";
+        const port = proto === "UDP" ? 1194 : 443;
+        const num = String(idx + 1).padStart(2, "0");
+        const filename = `S${seriesNum}-${c.code}-${num}.ovpn`;
+        return {
+          filename,
+          flag: c.flag,
+          country: c.country,
+          proto,
+          content: `client\ndev tun\nproto ${proto.toLowerCase()}\nremote s${seriesNum}-${c.code.toLowerCase()}-${num}.example.invalid ${port}\nresolv-retry infinite\nnobind\npersist-key\npersist-tun\nverb 3\n`
+        };
+      });
+      return {
+        id: `series-${seriesNum}`,
+        title: titles[sIdx],
+        configs
+      };
+    });
 
     let activeProto = "ALL";
     const downloaded = new Set();
+    const openDrawers = new Set(["series-1"]);
 
-    const listEl = document.getElementById("cfgList");
+    const containerEl = document.getElementById("seriesContainer");
     const searchEl = document.getElementById("searchInput");
-    const toastEl = document.getElementById("toast");
-    document.getElementById("cfgTotal").textContent = SAMPLE_CONFIGS.length;
-
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(window.__t);
-      window.__t = setTimeout(() => toastEl.classList.remove("show"), 2000);
-    }
+    const totalConfigsCount = SERIES_DATA.reduce((acc, s) => acc + s.configs.length, 0);
+    document.getElementById("cfgTotal").textContent = totalConfigsCount;
 
     function downloadFile(cfg, btn) {
       const blob = new Blob([cfg.content], { type: "application/x-openvpn-profile" });
@@ -643,52 +691,88 @@
       downloaded.add(cfg.filename);
       btn.textContent = "دانلود شد";
       btn.classList.add("done");
-      showToast(`${cfg.filename} ذخیره شد`);
     }
 
     function render() {
       const q = searchEl.value.trim().toLowerCase();
-      const filtered = SAMPLE_CONFIGS.filter(item => {
-        const matchProto = activeProto === "ALL" || item.proto === activeProto;
-        const matchText = !q ||
-          item.country.toLowerCase().includes(q) ||
-          item.filename.toLowerCase().includes(q) ||
-          item.proto.toLowerCase().includes(q);
-        return matchProto && matchText;
-      });
+      containerEl.innerHTML = "";
+      let anyMatch = false;
 
-      listEl.innerHTML = "";
-      if (!filtered.length) {
-        listEl.innerHTML = `<div style="text-align:center;color:var(--silver);padding:24px;font-size:13px;text-shadow:var(--text-shadow-strong);">موردی یافت نشد.</div>`;
-        return;
-      }
+      SERIES_DATA.forEach(series => {
+        const filtered = series.configs.filter(item => {
+          const matchProto = activeProto === "ALL" || item.proto === activeProto;
+          const matchText = !q ||
+            item.country.toLowerCase().includes(q) ||
+            item.filename.toLowerCase().includes(q) ||
+            item.proto.toLowerCase().includes(q) ||
+            series.title.toLowerCase().includes(q);
+          return matchProto && matchText;
+        });
 
-      filtered.forEach(cfg => {
-        const row = document.createElement("div");
-        row.className = "cfg-row";
+        if (!filtered.length) return;
+        anyMatch = true;
 
-        const left = document.createElement("div");
-        left.className = "cfg-left";
-        left.innerHTML = `
-          <span class="cfg-flag">${cfg.flag}</span>
-          <div class="cfg-meta">
-            <div class="cfg-title">${cfg.country}</div>
-            <div class="cfg-sub">
-              <span class="badge-proto ${cfg.proto === "UDP" ? "b-udp" : "b-tcp"}">${cfg.proto}</span>
-              <span class="cfg-file">${cfg.filename}</span>
-            </div>
-          </div>
+        const isOpen = openDrawers.has(series.id) || Boolean(q) || activeProto !== "ALL";
+        const box = document.createElement("div");
+        box.className = `drawer-box ${isOpen ? "open" : ""}`;
+
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "drawer-trigger";
+        trigger.innerHTML = `
+          <span>${series.title}</span>
+          <span class="drawer-meta">
+            <span class="drawer-count">${filtered.length} کانفیگ</span>
+            <span class="drawer-arrow">▾</span>
+          </span>
         `;
+        trigger.addEventListener("click", () => {
+          if (openDrawers.has(series.id)) {
+            openDrawers.delete(series.id);
+          } else {
+            openDrawers.add(series.id);
+          }
+          render();
+        });
 
-        const btn = document.createElement("button");
-        const isDone = downloaded.has(cfg.filename);
-        btn.className = `action-btn ${isDone ? "done" : ""}`;
-        btn.textContent = isDone ? "دانلود شد" : "دریافت";
-        btn.addEventListener("click", () => downloadFile(cfg, btn));
+        const content = document.createElement("div");
+        content.className = "drawer-content";
 
-        row.append(left, btn);
-        listEl.appendChild(row);
+        filtered.forEach(cfg => {
+          const row = document.createElement("div");
+          row.className = "cfg-row";
+
+          const left = document.createElement("div");
+          left.className = "cfg-left";
+          left.innerHTML = `
+            <span class="cfg-flag">${cfg.flag}</span>
+            <div class="cfg-meta">
+              <div class="cfg-title">${cfg.country}</div>
+              <div class="cfg-sub">
+                <span class="badge-proto ${cfg.proto === "UDP" ? "b-udp" : "b-tcp"}">${cfg.proto}</span>
+                <span class="cfg-file">${cfg.filename}</span>
+              </div>
+            </div>
+          `;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isDone = downloaded.has(cfg.filename);
+          btn.className = `action-btn ${isDone ? "done" : ""}`;
+          btn.textContent = isDone ? "دانلود شد" : "دریافت";
+          btn.addEventListener("click", () => downloadFile(cfg, btn));
+
+          row.append(left, btn);
+          content.appendChild(row);
+        });
+
+        box.append(trigger, content);
+        containerEl.appendChild(box);
       });
+
+      if (!anyMatch) {
+        containerEl.innerHTML = `<div style="text-align:center;color:var(--silver);padding:24px;font-size:13px;text-shadow:var(--text-shadow-strong);">کانفیگی با این مشخصات پیدا نشد.</div>`;
+      }
     }
 
     document.querySelectorAll(".proto-btn").forEach(btn => {
