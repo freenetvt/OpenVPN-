@@ -1,2 +1,0 @@
-آلمان | 🇩🇪 | UDP | S1-DE-01.ovpn
-هلند | 🇳🇱 | TCP | S1-NL-02.ovpn
