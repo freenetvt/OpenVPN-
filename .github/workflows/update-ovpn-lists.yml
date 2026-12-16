@@ -120,14 +120,17 @@ jobs:
                   list_path.write_text(new_content, encoding="utf-8")
           EOF
 
-      - name: Commit updated list.txt files
+      - name: Commit updated list.txt and update.json
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "chore: auto-update list.txt for OVPN folders"
+            NOW_IR=$(TZ="Asia/Tehran" date +"%d-%m-%Y %H:%M")
+            printf '{"updated_at": "%s"}\n' "$NOW_IR" > update.json
+            git add update.json
+            git commit -m "chore: auto-update list.txt and update.json for OVPN folders"
             git pull --rebase origin main
             git push origin main
           fi
