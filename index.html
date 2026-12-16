@@ -71,11 +71,40 @@
     gap: 18px;
   }
 
+  .top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .back-hub-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(6, 13, 26, 0.56);
+    border: 1.5px solid var(--orange-bright);
+    box-shadow: 0 0 14px rgba(255, 107, 0, 0.25);
+    text-shadow: var(--text-shadow-strong);
+    transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .back-hub-btn:hover {
+    background: rgba(255, 107, 0, 0.24);
+    border-color: #ffae52;
+    transform: translateY(-1px);
+  }
+
   .hero-header {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 8px 4px;
+    padding: 4px 4px 8px;
   }
 
   .ovpn-circle-logo {
@@ -650,6 +679,10 @@
 <body>
   <div class="bg-layer" aria-hidden="true"></div>
   <div class="wrap">
+    <nav class="top-nav" aria-label="بازگشت به پنل اصلی">
+      <a href="https://freenetvt.github.io/" class="back-hub-btn">بازگشت به پنل اصلی ←</a>
+    </nav>
+
     <header class="hero-header">
       <div class="ovpn-circle-logo" aria-label="OpenVPN- Logo">
         <svg width="42" height="42" viewBox="0 0 64 64">
@@ -1123,4 +1156,4 @@
     loadAllDrawerFolders();
   </script>
 </body>
-  </html>
+</html>
