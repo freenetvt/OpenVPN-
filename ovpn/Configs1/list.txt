@@ -4,7 +4,7 @@
 فرانسه | 🇫🇷 | TCP | @Freenetvt🇹🇷.ovpn
 فرانسه | 🇫🇷 | UDP | @Freenetvt🇺🇸 (1).ovpn
 فرانسه | 🇫🇷 | TCP | 🇩🇪Freenetvt.ovpn
-Config | 🌐 | TCP | 🇫🇷.ovpn
+فرانسه | 🇫🇷 | TCP | 🇫🇷Freenetvt.ovpn
 2 | 🌐 | TCP | 🇷🇸 (2).ovpn
 Config | 🌐 | TCP | 🇹🇷.ovpn
 Config | 🌐 | TCP | 🇺🇸.ovpn
