@@ -6,5 +6,5 @@
 فرانسه | 🇫🇷 | TCP | 🇩🇪Freenetvt.ovpn
 فرانسه | 🇫🇷 | TCP | 🇫🇷Freenetvt.ovpn
 فرانسه | 🇫🇷 | TCP | 🇷🇸 Freenetvt.ovpn
-Config | 🌐 | TCP | 🇹🇷.ovpn
+فرانسه | 🇫🇷 | TCP | 🇹🇷Freenetvt.ovpn
 Config | 🌐 | TCP | 🇺🇸.ovpn
