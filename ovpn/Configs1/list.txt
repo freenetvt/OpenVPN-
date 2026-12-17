@@ -1,7 +1,7 @@
 فرانسه | 🇫🇷 | TCP | @Freenetvt 🇩🇪.ovpn
 فرانسه | 🇫🇷 | TCP | @Freenetvt🇷🇸.ovpn
 فرانسه | 🇫🇷 | TCP | @Freenetvt🇹🇷.ovpn
-proxy_kafee جاوید شا | 🌐 | UDP | @proxy_kafee جاوید شاه 👑 🇺🇸 (1).ovpn
+فرانسه | 🇫🇷 | UDP | @Freenetvt🇺🇸 (1).ovpn
 proxy_kafee جاوید شا | 🌐 | UDP | @proxy_kafee جاوید شاه 👑 🇺🇸.ovpn
 2 | 🌐 | TCP | 🇩🇪 (2).ovpn
 Config | 🌐 | TCP | 🇫🇷.ovpn
