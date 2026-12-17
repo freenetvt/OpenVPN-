@@ -1,11 +1,11 @@
-open_39 | 🌐 | UDP | @open_39 🇧🇬.ovpn
-open_39 | 🌐 | UDP | @open_39 🇨🇭.ovpn
-open_39 | 🌐 | UDP | @open_39 🇩🇪.ovpn
-open_39 | 🌐 | UDP | @open_39 🇬🇧.ovpn
-open_39 | 🌐 | UDP | @open_39 🇯🇵.ovpn
-open_39 | 🌐 | UDP | @open_39 🇸🇦.ovpn
-open_39 | 🌐 | UDP | @open_39🇦🇪.ovpn
-open_39 | 🌐 | UDP | @open_39🇳🇬.ovpn
+open_39 | 🌐 | UDP | @Freenetvt 🇧🇬.ovpn
+سوئیس | 🌐 | UDP | @Freenetvt 🇨🇭.ovpn
+المان| 🇩🇪 | |UDP | @Freenetvt 🇩🇪.ovpn
+اننگلستان |🇬🇧 | UDP | @Freenetvt 🇬🇧.ovpn
+ژاپن | 🇯🇵  | UDP | @Freenetvt 🇯🇵.ovpn
+open_39 | 🇸🇦 | UDP | @Freenetvt 🇸🇦.ovpn
+امارات | 🇦🇪 | UDP | @Freenetvt 🇦🇪.ovpn
+open_39 |  🇳🇬|| UDP | @Freenetvt 🇳🇬.ovpn
 فرانسه | 🇫🇷 | UDP | Freenetvt.ovpn
 فرانسه | 🇫🇷 | UDP | البانیی @Freenetvt🇦🇱.ovpn
 البانی | 🇦🇱 | UDP | 🇦🇱Freenetvt.ovpn
