@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="120" viewBox="0 0 260 120">
+  <defs>
+    <linearGradient id="shieldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- خطوط تونل امن -->
+  <line x1="28" y1="42" x2="232" y2="42" stroke="#1e293b" stroke-width="2" stroke-dasharray="5 5"/>
+  <line x1="28" y1="78" x2="232" y2="78" stroke="#1e293b" stroke-width="2" stroke-dasharray="5 5"/>
+
+  <!-- پالس امنیتی عبوری از تونل -->
+  <circle cx="42" cy="60" r="4" fill="#38bdf8">
+    <animateTransform
+      attributeName="transform"
+      type="translate"
+      values="0,0; 176,0"
+      dur="2.4s"
+      repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- سپر محافظ با تپش ملایم -->
+  <g>
+    <animateTransform
+      attributeName="transform"
+      type="scale"
+      values="1;1.05;1"
+      additive="sum"
+      dur="2.8s"
+      repeatCount="indefinite"/>
+    <path d="M130 22 L162 34 V58 C162 79 148 93 130 100 C112 93 98 79 98 58 V34 Z"
+          fill="url(#shieldFill)" stroke="#38bdf8" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M118 60 L126 68 L143 50" fill="none" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
