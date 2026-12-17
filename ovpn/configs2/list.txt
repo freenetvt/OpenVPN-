@@ -1,11 +1,11 @@
 آلمان | 🇩🇪 | UDP | @Freenetvt 🇩🇪.ovpn
 انگلستان | 🇬🇧 | UDP | @Freenetvt 🇬🇧.ovpn
-فرانسه | 🇫🇷 | UDP | @Freenetvt 🇳🇬.ovpn
+نیجریه  | 🇳🇬| UDP | @Freenetvt 🇳🇬.ovpn
 امارات | 🇦🇪 | UDP | @Freenetvt🇦🇪.ovpn
-فرانسه | 🇫🇷 | UDP | @Freenetvt🇧🇬.ovpn
+بلغارستان| 🇧🇬 | UDP | @Freenetvt🇧🇬.ovpn
 سوئیس | 🇨🇭 | UDP | @Freenetvt🇨🇭.ovpn
 ژاپن    | 🇯🇵| UDP | @Freenetvt🇯🇵.ovpn
 فرانسه | 🇫🇷 | UDP | @Freenetvt🇸🇦.ovpn
 فرانسه | 🇫🇷 | UDP | Freenetvt.ovpn
-فرانسه | 🇫🇷 | UDP | البانیی @Freenetvt🇦🇱.ovpn
-البانی | 🇦🇱 | UDP | 🇦🇱Freenetvt.ovpn
+البانی   | 🇦🇱 | UDP | البانیی @Freenetvt🇦🇱.ovpn
+البانی   | 🇦🇱 | UDP | 🇦🇱Freenetvt.ovpn
