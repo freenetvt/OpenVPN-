@@ -1,1 +1,5 @@
-.
+proxy_kafee جاوید شا | 🌐 | TCP | @proxy_kafee جاوید شاه 👑 🇩🇪.ovpn
+proxy_kafee جاوید شا | 🌐 | TCP | @proxy_kafee جاوید شاه 👑 🇷🇸.ovpn
+proxy_kafee جاوید شا | 🌐 | TCP | @proxy_kafee جاوید شاه 👑 🇹🇷.ovpn
+proxy_kafee جاوید شا | 🌐 | UDP | @proxy_kafee جاوید شاه 👑 🇺🇸 (1).ovpn
+proxy_kafee جاوید شا | 🌐 | UDP | @proxy_kafee جاوید شاه 👑 🇺🇸.ovpn
