@@ -1,6 +1,6 @@
+فرانسه | 🇫🇷 | UDP | @Freenetvt 🇩🇪.ovpn
 فرانسه | 🇫🇷 | UDP | @Freenetvt🇧🇬.ovpn
 فرانسه | 🇫🇷 | UDP | @Freenetvt🇨🇭.ovpn
-open_39 | 🌐 | UDP | @open_39 🇩🇪.ovpn
 open_39 | 🌐 | UDP | @open_39 🇬🇧.ovpn
 open_39 | 🌐 | UDP | @open_39 🇯🇵.ovpn
 open_39 | 🌐 | UDP | @open_39 🇸🇦.ovpn
