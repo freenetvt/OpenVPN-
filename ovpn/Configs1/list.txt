@@ -1,10 +1,10 @@
 آمریکا | 🇺🇸 | UDP | @Freenetv 🇺🇸.ovpn
 آلمان | 🇩🇪 | TCP | @Freenetvt 🇩🇪.ovpn
-صربستان|🇷🇸| TCP | @Freenetvt🇷🇸.ovpn
+صربستان | 🇷🇸 | TCP | @Freenetvt🇷🇸.ovpn
 ترکيه | 🇹🇷 | TCP | @Freenetvt🇹🇷.ovpn
-آمریکا | 🇺🇸| UDP | @Freenetvt🇺🇸 (1).ovpn
-آلمان | 🇩🇪| TCP | 🇩🇪Freenetvt.ovpn
+آمریکا | 🇺🇸 | UDP | @Freenetvt🇺🇸 (1).ovpn
+آلمان | 🇩🇪 | TCP | 🇩🇪Freenetvt.ovpn
 فرانسه | 🇫🇷 | TCP | 🇫🇷Freenetvt.ovpn
-صربستان | 🇷🇸| TCP | 🇷🇸 Freenetvt.ovpn
-ترکیه | 🇹🇷| TCP | 🇹🇷Freenetvt.ovpn
+صربستان | 🇷🇸 | TCP | 🇷🇸 Freenetvt.ovpn
+ترکیه | 🇹🇷 | TCP | 🇹🇷Freenetvt.ovpn
 آمریکا | 🇺🇸 | TCP | 🇺🇸Freenetvt.ovpn
